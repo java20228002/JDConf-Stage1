@@ -15,7 +15,7 @@ function getTimeZoneInfo() {
   const utcDiffString = `UTC${hoursDiff >= 0 ? '+' : '-'}${Math.abs(hoursDiff).toString().padStart(2, '0')}:${Math.abs(minutesDiff).toString().padStart(2, '0')}`;
 
   // Get the IANA time zone name (e.g., "America/Chicago")
-  timeZoneName = now.zoneName;
+  const timeZoneName = now.zoneName;
 
   //timeZoneName = convertTimezoneToAbbreviation (now.zoneName);
 
@@ -55,10 +55,8 @@ function convertToUserDate() {
 
     // Convert to a Date object using PST timezone
     var pstDate = luxon.DateTime.fromFormat(date + ' ' + stime, 'dd-MMM-yy hh:mm a', { zone: 'America/Los_Angeles' });
-    localDate = pstDate.toLocal();
-    localDateTimeString1 = localDate.toFormat('MMM dd');
-    //localDateTimeString1 = localDate.toLocaleString(luxon.DateTime.DATE_SIMPLE);
-
+    var localDate = pstDate.toLocal();
+    var localDateTimeString1 = localDate.toFormat('MMM dd');
 
     // Update the text with the user's local time
     sessiondate[i].innerText = localDateTimeString1;
@@ -78,18 +76,18 @@ function convertToUserTimeZone() {
     var etime = dateTime[2] + ' ' + dateTime[3];
 
     // Convert to a Date object using PST timezone
-    var pstDate = luxon.DateTime.fromFormat(date + ' ' + stime, 'dd-MMM-yy hh:mm a', { zone: 'America/Los_Angeles' });
-    localDate = pstDate.toLocal();
-    localStartDate = pstDate.toLocal();
-    localDateTimeString1 = localDate.toLocaleString(luxon.DateTime.TIME_SIMPLE);
+    var pstStartDate = luxon.DateTime.fromFormat(date + ' ' + stime, 'dd-MMM-yy hh:mm a', { zone: 'America/Los_Angeles' });
+    var localDate = pstStartDate.toLocal();
+    var localStartDate = pstStartDate.toLocal();
+    var localDateTimeString1 = localDate.toLocaleString(luxon.DateTime.TIME_SIMPLE);
 
     // Convert to a Date object using PST timezone
-    var pstDate = luxon.DateTime.fromFormat(date + ' ' + etime, 'dd-MMM-yy hh:mm a', { zone: 'America/Los_Angeles' });
-    localDate = pstDate.toLocal();
-    localDateTimeString2 = localDate.toLocaleString(luxon.DateTime.TIME_SIMPLE);
+    var pstEndDate = luxon.DateTime.fromFormat(date + ' ' + etime, 'dd-MMM-yy hh:mm a', { zone: 'America/Los_Angeles' });
+    localDate = pstEndDate.toLocal();
+    var localDateTimeString2 = localDate.toLocaleString(luxon.DateTime.TIME_SIMPLE);
 
-    timeZone = localDate.offsetNameShort;
-    localDateTimeString3 = localStartDate.toFormat('MMM dd');
+    var timeZone = localDate.offsetNameShort;
+    var localDateTimeString3 = localStartDate.toFormat('MMM dd');
 
     // Update the text with the user's local time
     times[i].innerText = localDateTimeString3 + ", " + localDateTimeString1;
@@ -157,7 +155,10 @@ function toggleMenu() {
 
 document.querySelectorAll('.nav-menu li a').forEach(item => {
   item.addEventListener('touchstart', function () {
-    document.querySelector('.nav-menu li a.active').classList.remove('active');
+    var activeItem = document.querySelector('.nav-menu li a.active');
+    if (activeItem) {
+      activeItem.classList.remove('active');
+    }
     this.classList.add('active');
   });
 });
@@ -227,10 +228,7 @@ function startCountdownAmericas2() {
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Display the result in an element with id="demo"
-    document.getElementById("americas2-countdown").innerHTML = days + "d " + hours + "h "
-      + minutes + "m " + seconds + "s ";
-    document.getElementById("americas2-countdown").innerHTML = "Event countdown: " + days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds";
+    // Display the result
     document.getElementById("americas2-countdown").innerHTML = hours + "h : " + minutes + "m : " + seconds + "s";
 
     // If the count down is finished, write some text 
@@ -270,10 +268,7 @@ function startCountdownAmericas() {
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Display the result in an element with id="demo"
-    document.getElementById("americas-countdown").innerHTML = days + "d " + hours + "h "
-      + minutes + "m " + seconds + "s ";
-    document.getElementById("americas-countdown").innerHTML = "Event countdown: " + days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds";
+    // Display the result
     document.getElementById("americas-countdown").innerHTML = hours + "h : " + minutes + "m : " + seconds + "s";
 
     // If the count down is finished, write some text 
@@ -314,10 +309,7 @@ function startCountdownAsia() {
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Display the result in an element with id="demo"
-    document.getElementById("asia-countdown").innerHTML = days + "d " + hours + "h " +
-      minutes + "m " + seconds + "s ";
-    document.getElementById("asia-countdown").innerHTML = "Event countdown: " + days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds";
+    // Display the result
     document.getElementById("asia-countdown").innerHTML = hours + "h : " + minutes + "m : " + seconds + "s";
 
     // If the count down is finished, write some text 
@@ -344,14 +336,21 @@ function openStream(evt, streamName) {
     tablinks[i].className = tablinks[i].className.replace(" active", "");
   }
 
-  if (document.getElementById(streamName)) {
+  if (streamName && document.getElementById(streamName)) {
     document.getElementById(streamName).style.display = "block";
-    evt.currentTarget.className += " active";
+    if (evt && evt.currentTarget) {
+      evt.currentTarget.className += " active";
+    }
   }
   else {
     // Show the default tab (video)
-    document.getElementById("stream1").style.display = "block";
-    document.getElementsByClassName("tablinks")[0].className += " active";
+    var stream1 = document.getElementById("stream1");
+    if (stream1) {
+      stream1.style.display = "block";
+    }
+    if (document.getElementsByClassName("tablinks").length > 0) {
+      document.getElementsByClassName("tablinks")[0].className += " active";
+    }
   }
 }
 
@@ -387,10 +386,7 @@ function startCountdownEurope() {
     var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Display the result in an element with id="demo"
-    document.getElementById("europe-countdown").innerHTML = days + "d " + hours + "h " +
-      minutes + "m " + seconds + "s ";
-    document.getElementById("europe-countdown").innerHTML = "Event countdown: " + days + " days, " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds";
+    // Display the result
     document.getElementById("europe-countdown").innerHTML = hours + "h : " + minutes + "m : " + seconds + "s";
 
     // If the count down is finished, write some text 

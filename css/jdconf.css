@@ -308,10 +308,6 @@ a:hover {
 
 .button:hover {
 	background-color: #0056b3;
-}
-
-.button:hover {
-	background-color: #0056b3;
 	/* Hover effect for buttons */
 	color: white;
 }
@@ -1148,7 +1144,7 @@ a.social:visited {
 
 header,
 main {
-	/*width: 100%;/
+	/*width: 100%;*/
 	/*max-width: var(--content-width-desktop);*/
 	margin: auto;
 	/*padding-left: var(--content-width-padding-desktop);*/
@@ -2280,7 +2276,7 @@ h6,
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 	gap: 20px;
 	/* Adjust the space between cards */
-	padding: 20px, 0px;
+	padding: 20px 0px;
 	/* Space around the grid */
 }
 
@@ -2290,7 +2286,7 @@ h6,
 	grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
 	gap: 20px;
 	/* Adjust the space between cards */
-	padding: 20px, 0px;
+	padding: 20px 0px;
 	/* Space around the grid */
 }
 
@@ -2300,7 +2296,7 @@ h6,
 	grid-template-columns: repeat(auto-fill, minmax(900px, 1fr));
 	gap: 20px;
 	/* Adjust the space between cards */
-	padding: 20px, 0px;
+	padding: 20px 0px;
 	/* Space around the grid */
 }
 
@@ -2309,7 +2305,7 @@ h6,
 	display: grid;
 	gap: 20px;
 	/* Adjust the space between cards */
-	padding: 20px, 0px;
+	padding: 20px 0px;
 	/* Space around the grid */
 }
 
@@ -2414,57 +2410,56 @@ h6,
 		grid-template-columns: 1fr;
 		/* Stacks the cards on smaller screens */
 	}
+}
 
-	/* Responsive adjustments */
-	@media (max-width: 600px) {
-		.grid-container4-live {
-			grid-template-columns: 1fr;
-			/* Stacks the cards on smaller screens */
-		}
+/* Responsive adjustments */
+@media (max-width: 600px) {
+	.grid-container4-live {
+		grid-template-columns: 1fr;
+		/* Stacks the cards on smaller screens */
+	}
 
-		.card-content-live {
-			display: flex;
-			flex-direction: column;
-			gap: 0px;
-			height: 100%;
-			/* Ensure card content fills the card */
-		}
+	.card-content-live {
+		display: flex;
+		flex-direction: column;
+		gap: 0px;
+		height: 100%;
+		/* Ensure card content fills the card */
+	}
 
-		.chat-container {
-			display: none;
-		}
+	.chat-container {
+		display: none;
+	}
 
-		.chat-container-mobile {
-			display: block !important;
-			/* Keeps the content within the borders */
-			border: 1px solid var(--color-neutrals-additionals-grey-80);
-			/* Border color for the card */
-			border-radius: 8px;
-			/* Rounded corners for the card */
-			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-			/* Simple shadow for depth */
-			transition: transform 0.2s;
-			margin-top: -40px;
-		}
+	.chat-container-mobile {
+		display: block !important;
+		/* Keeps the content within the borders */
+		border: 1px solid var(--color-neutrals-additionals-grey-80);
+		/* Border color for the card */
+		border-radius: 8px;
+		/* Rounded corners for the card */
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		/* Simple shadow for depth */
+		transition: transform 0.2s;
+		margin-top: -40px;
+	}
 
-		.card-live {
-			display: flex;
-			flex-direction: column;
-			width: 100%;
-			/* Makes sure the card uses the full width of the grid column */
-			overflow: hidden;
-			/* Keeps the content within the borders */
-			border: 1px solid var(--color-neutrals-additionals-grey-80);
-			/* Border color for the card */
-			border-radius: 8px;
-			/* Rounded corners for the card */
-			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-			/* Simple shadow for depth */
-			transition: transform 0.2s;
-			/* Smooth transition for hover effect */
-			height: 30vh;
-			/* Adjust the card height */
-		}
-
+	.card-live {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		/* Makes sure the card uses the full width of the grid column */
+		overflow: hidden;
+		/* Keeps the content within the borders */
+		border: 1px solid var(--color-neutrals-additionals-grey-80);
+		/* Border color for the card */
+		border-radius: 8px;
+		/* Rounded corners for the card */
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		/* Simple shadow for depth */
+		transition: transform 0.2s;
+		/* Smooth transition for hover effect */
+		height: 30vh;
+		/* Adjust the card height */
 	}
 }
